@@ -159,8 +159,9 @@ class Propertytests(unittest.TestCase):
         func.logtest('Assert return value of fields property:')
         self.assertEqual(self.nemo.naml.pp.process_all_fieldsfiles, True)
         self.assertListEqual(sorted(self.nemo.mean_fields),
-                             ['SBC_scalar', 'diad_T', 'diaptr', 'grid_T',
-                              'grid_U', 'grid_V', 'grid_W',
+                             ['SBC_scalar', 'diad_T', 'diaptr',
+                              'eAMM7_T', 'eAMM7_U', 'eAMM7_V',
+                              'grid_T', 'grid_U', 'grid_V', 'grid_W', 'grid_X',
                               'icemod', 'icemod_1d', 'isf_T',
                               'ptrc_T', 'ptrd_T',
                               'scalar', 'trnd3d'])

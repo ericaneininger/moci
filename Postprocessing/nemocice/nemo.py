@@ -106,7 +106,8 @@ class NemoPostProc(mt.ModelTemplate):
         except AttributeError:
             # Initial pass - include user defined fields to process
             rtn_components = OrderedDict([
-                ('nemo', ['grid_T', 'grid_U', 'grid_V', 'grid_W',
+                ('nemo', ['grid_T', 'grid_U', 'grid_V', 'grid_W', 'grid_X',
+                          'eAMM7_T', 'eAMM7_U', 'eAMM7_V',
                           'isf_T', 'diaptr', 'trnd3d', 'scalar',
                           'UK_shelf_T', 'UK_shelf_U', 'UK_shelf_V']),
                 ('si3', ['icemod', 'icemod_1d', 'SBC_scalar']),
