@@ -133,3 +133,25 @@ class pp25_pr73(MacroUpgrade):
                          "")
 
         return config, self.reports
+
+
+class pp25_prXX(MacroUpgrade):
+
+    """Upgrade macro for PR #XX by Erica Neininger."""
+    BEFORE_TAG = "pp25_pr73"
+    AFTER_TAG = "pp25_prXX"
+
+    def upgrade(self, config, meta_config=None):
+        """Allow for an alternative meaning utility for scalar fields"""
+
+        # Alternative meaning tool for scalar fieldsfiles
+        # -->  Best guess - ncra presumed to live alongside ncatted
+        ncatted = self.get_setting_value(
+            config, ["namelist:nemo_processing", "ncatted_cmd"]
+        )
+        ncra = ncatted.split('ncatted')[0] + "ncra --64bit_offset"
+        self.add_setting(config,
+                         ["namelist:nemo_processing", "means_cmd_scalars"],
+                         ncra)
+
+        return config, self.reports   
